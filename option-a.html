@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SaudGPT</title>
+  <meta name="description" content="SaudGPT chat and image generation website." />
+  <link rel="stylesheet" href="/option-a.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-top">
+        <div class="brand-mark" aria-label="SaudGPT logo">S</div>
+        <div class="sidebar-icons">
+          <button class="icon-button" id="searchBtn" aria-label="Search chats">⌕</button>
+          <button class="icon-button" id="collapseBtn" aria-label="Collapse sidebar">◫</button>
+        </div>
+      </div>
+
+      <button class="new-chat" id="newChatBtn">
+        <span>✎</span>
+        <span>New chat</span>
+      </button>
+
+      <nav class="main-menu" aria-label="SaudGPT tools">
+        <button class="menu-item"><span>◐</span> Images</button>
+        <button class="menu-item"><span>▥</span> Library</button>
+        <button class="menu-item"><span>◎</span> Plugins</button>
+        <button class="menu-item"><span>▭</span> Projects</button>
+        <button class="menu-item"><span>◇</span> Codex</button>
+        <button class="menu-item"><span>•••</span> More</button>
+      </nav>
+
+      <div class="chat-search" id="chatSearchWrap">
+        <input id="chatSearch" type="search" placeholder="Search last chats" />
+      </div>
+
+      <section class="history-section">
+        <p class="history-title">Last chats with SaudGPT</p>
+        <div id="chatHistory" class="chat-history"></div>
+      </section>
+
+      <div class="profile-card" id="profileCard">
+        <button class="signin-sidebar" id="openAuthBtn">Sign in</button>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <header class="topbar">
+        <div class="top-left">
+          <button class="icon-button hidden" id="openSidebarBtn" aria-label="Open sidebar">◫</button>
+          <h1>SaudGPT <span>⌄</span></h1>
+        </div>
+        <button class="signin-top" id="openAuthTopBtn">Sign in</button>
+      </header>
+
+      <section class="messages" id="messages">
+        <div class="welcome" id="welcomeScreen">
+          <h2>What would you like to do?</h2>
+          <div class="suggestions">
+            <button data-prompt="Create an image of a futuristic mosque at night">Create an image</button>
+            <button data-prompt="Help me write a professional email">Write an email</button>
+            <button data-prompt="Help me code a modern website">Code a website</button>
+            <button data-prompt="Explain artificial intelligence simply">Learn something</button>
+          </div>
+          <div class="feature-grid">
+            <article>
+              <span>💬</span>
+              <h3>Chat with SaudGPT</h3>
+              <p>Ask questions, get answers, and keep your last chats on the left.</p>
+            </article>
+            <article>
+              <span>🎨</span>
+              <h3>Create images</h3>
+              <p>Type “create image of...” and SaudGPT will generate a visual for you.</p>
+            </article>
+            <article>
+              <span>🔐</span>
+              <h3>Sign in</h3>
+              <p>Use Google-style sign in or email sign in inside this standalone page.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <footer class="composer-wrap">
+        <div class="composer">
+          <button class="plus-button" aria-label="Add attachment">+</button>
+          <input id="messageInput" type="text" placeholder="Ask anything" autocomplete="off" />
+          <button class="mic-button" aria-label="Voice input">♬</button>
+          <button class="send-button" id="sendBtn" aria-label="Send message">↑</button>
+        </div>
+        <p class="notice">SaudGPT can make mistakes. Image generation is enabled.</p>
+      </footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="authModal" aria-hidden="true">
+    <div class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <button class="modal-close" id="closeAuthBtn" aria-label="Close sign in">×</button>
+      <div class="auth-logo">S</div>
+      <h2 id="authTitle">Welcome to SaudGPT</h2>
+      <p>Sign in with Google or email to save your chats.</p>
+
+      <button class="google-button" id="googleSignInBtn">
+        <span class="google-g">G</span>
+        Continue with Google
+      </button>
+
+      <div class="divider"><span>or</span></div>
+
+      <form id="emailAuthForm" class="auth-form">
+        <input id="authName" type="text" placeholder="Name" />
+        <input id="authEmail" type="email" placeholder="Email address" required />
+        <input id="authPassword" type="password" placeholder="Password" required />
+        <button type="submit">Continue with Email</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/option-a.js"></script>
+</body>
+</html>
